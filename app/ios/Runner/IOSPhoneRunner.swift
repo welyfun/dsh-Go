@@ -185,7 +185,7 @@ final class IOSPhoneRunner {
     guard !mustCore || link.enabled else { return .failure("这个应用固定使用 CoreDevice，但本机连接已关闭。") }
     let returnTarget = needsTarget ? targetApplication : nil
     let returnDescription = returnTarget.map {
-      "\n\n本任务已选择目标应用：\($0)。需要离开 DSH Go 时会请求系统将它置于前台，再重新核对画面；不会重复已经派发的动作。"
+      "\n\n本任务已选择目标应用 \($0)。离开 DSH Go 时会请求系统将它置于前台。已派发的动作不会重复执行。"
     } ?? ""
     let description = plan.consentDescription(targetLabel: coreActions.targetLabel(plan, ownerID: ownerID,
       sessionID: request.owner.sessionId))
