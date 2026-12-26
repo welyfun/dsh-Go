@@ -144,6 +144,19 @@ for (const mode of ['read-only', 'workspace-write', 'danger-full-access']) {
   });
 }
 
+test('blank linux_root_write values run ordinary commands without system-disk access', async t => {
+  const { ctx, requests, execute } = await setup(t);
+  let approvals = 0;
+  t.after(ctx.on('approval/request', () => { approvals++; return Promise.resolve('rejected'); }));
+  for (const reason of ['', ' \t ']) {
+    const result = await execute('pwd', { linux_root_write: reason });
+    assert.equal(result.isError, false, JSON.stringify(result));
+    assert.equal(result.value.exitCode, 0);
+  }
+  assert.equal(approvals, 0);
+  assert.deepEqual(requests.map(request => request.rootWritable), [false, false]);
+});
+
 test('full-access escalation still waits for the real approval service', async t => {
   const { ctx, requests, execute } = await setup(t, { mode: 'read-only' });
   const asked = Promise.withResolvers(), answer = Promise.withResolvers();
