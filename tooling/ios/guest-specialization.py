@@ -218,7 +218,7 @@ EDITS['node_modules/@deepseek-ai/dsh-tool-bash/lib/index.js'] += (
     ('\t\t\t\tworkdir: {', '\t\t\t\tlinux_root_write: { type: "string", description: "Optional nonempty reason requesting one-call permission to modify the installed Linux system disk (packages/configuration). Always asks independently of workspace mode; omit for ordinary reads or workspace/tmp writes." },\n\t\t\t\tworkdir: {'),
     ('\t\t\t\tconst policy = approvedMode', '\t\t\t\tlet policy = approvedMode'),
     ('\t\t\t\tconst dshEnv = ctx.shellEnv.collect(exec);',
-     '\t\t\t\tif (args.linux_root_write !== void 0) {\n'
+     '\t\t\t\tif (args.linux_root_write?.trim()) {\n'
      '\t\t\t\t\tconst owner = globalThis[Symbol.for("dsh.go.ios.guest.owner")];\n'
      '\t\t\t\t\tif (!owner) throw new Error("Linux system-disk approval requires the installed iOS owner");\n'
      '\t\t\t\t\tpolicy = await owner.authorizeRootWrite({ reason: args.linux_root_write, command: args.command, cwd: workdir, policy, approver: ctx.get("approval"), agent: exec.agent, callId: exec.callId, signal: exec.signal });\n'
